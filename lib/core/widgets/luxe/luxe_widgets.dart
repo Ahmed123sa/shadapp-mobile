@@ -178,7 +178,7 @@ class LuxeKpiTile extends StatelessWidget {
           border: Border.all(color: Lx.cardBorder),
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(value, style: Lx.num(context, size: 26)),
+          FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: Text(value, style: Lx.num(context, size: 26))),
           const SizedBox(height: 4),
           Text(label, style: Lx.text(context, size: 11, color: Lx.muted)),
         ]),
@@ -318,7 +318,7 @@ class LuxeBottomNav extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 3),
-                      Text(it.label, maxLines: 1, overflow: TextOverflow.ellipsis, style: Lx.text(context, size: 10.5, color: color, height: 1.5)),
+                      FittedBox(fit: BoxFit.scaleDown, child: Text(it.label, maxLines: 1, style: Lx.text(context, size: 10.5, color: color, height: 1.5))),
                     ]),
                   ),
                   if (on)

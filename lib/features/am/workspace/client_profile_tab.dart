@@ -258,7 +258,7 @@ class _ClientProfileTabState extends State<ClientProfileTab> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(label.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis, style: Lx.text(context, size: 10, color: Lx.faint).copyWith(letterSpacing: 1.4)),
         const SizedBox(height: 4),
-        Directionality(textDirection: TextDirection.ltr, child: Text(value, style: Lx.num(context, size: 20, color: hl ? Lx.ok : Lx.ink))),
+        Directionality(textDirection: TextDirection.ltr, child: FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: Text(value, style: Lx.num(context, size: 20, color: hl ? Lx.ok : Lx.ink)))),
         if (sub.isNotEmpty) ...[
           const SizedBox(height: 2),
           Text(sub, style: Lx.text(context, size: 11, color: Lx.muted)),
@@ -273,7 +273,7 @@ class _ClientProfileTabState extends State<ClientProfileTab> {
       padding: const EdgeInsets.symmetric(vertical: 11),
       decoration: BoxDecoration(border: last ? null : const Border(bottom: BorderSide(color: Lx.line))),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        SizedBox(width: 110, child: Text(label, style: Lx.text(context, size: 12.5, color: Lx.muted))),
+        SizedBox(width: 132, child: Text(label, style: Lx.text(context, size: 12.5, color: Lx.muted))),
         Expanded(
           child: Align(
             alignment: AlignmentDirectional.centerEnd,

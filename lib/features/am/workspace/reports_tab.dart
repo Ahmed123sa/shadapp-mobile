@@ -354,12 +354,16 @@ class _ReportsTabState extends State<ReportsTab> {
           padding: const EdgeInsets.only(top: 4, bottom: 2),
           child: Directionality(
             textDirection: TextDirection.ltr,
-            child: Text.rich(
-              TextSpan(children: [
-                TextSpan(text: value, style: Lx.num(context, size: 26)),
-                if (unit.isNotEmpty)
-                  TextSpan(text: ' $unit', style: Lx.text(context, size: 11, color: Lx.muted)),
-              ]),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text.rich(
+                TextSpan(children: [
+                  TextSpan(text: value, style: Lx.num(context, size: 26)),
+                  if (unit.isNotEmpty)
+                    TextSpan(text: ' $unit', style: Lx.text(context, size: 11, color: Lx.muted)),
+                ]),
+              ),
             ),
           ),
         ),
@@ -530,7 +534,7 @@ class _ReportsTabState extends State<ReportsTab> {
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(children: [
         SizedBox(
-            width: 110,
+            width: 128,
             child: Text(label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,

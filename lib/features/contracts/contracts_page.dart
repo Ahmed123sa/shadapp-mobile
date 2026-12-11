@@ -410,7 +410,7 @@ class _ContractsPageState extends State<ContractsPage> {
                       side: const BorderSide(color: Lx.line2),
                       textStyle: Lx.text(context, size: 12),
                     ),
-                    child: Text(l10n.onboarding_requestEdit),
+                    child: FittedBox(fit: BoxFit.scaleDown, child: Text(l10n.onboarding_requestEdit, maxLines: 1)),
                   ),
                 ),
               ),

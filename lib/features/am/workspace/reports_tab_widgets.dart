@@ -174,7 +174,7 @@ Widget? buildApprovalsChartBody(BuildContext context, Map<String, dynamic> appro
 Widget buildReportKpiCard((String, String, String, Color, String, bool) k) {
   final (kind, label, value, accent, delta, isUp) = k;
   return Container(
-    width: 110,
+    width: 128,
     margin: const EdgeInsetsDirectional.only(end: 10),
     padding: const EdgeInsets.all(12),
     decoration: BoxDecoration(
@@ -187,14 +187,18 @@ Widget buildReportKpiCard((String, String, String, Color, String, bool) k) {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(label, style: const TextStyle(fontSize: 9.5, color: Lx.muted)),
+            Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 9.5, color: Lx.muted)),
             const SizedBox(height: 5),
-            Text(value, style: TextStyle(
-              fontFamily: Lx.sans,
-              fontSize: kind == 'revenue' ? 16 : 20,
-              fontWeight: FontWeight.w700,
-              color: kind == 'pending' ? Lx.danger : Lx.ink,
-            )),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(value, style: TextStyle(
+                fontFamily: Lx.sans,
+                fontSize: kind == 'revenue' ? 16 : 20,
+                fontWeight: FontWeight.w700,
+                color: kind == 'pending' ? Lx.danger : Lx.ink,
+              )),
+            ),
             const SizedBox(height: 4),
             Text(delta, style: TextStyle(
               fontSize: 9,

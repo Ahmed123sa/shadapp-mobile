@@ -96,13 +96,17 @@ Widget _kpi(BuildContext context, String label, String value, String hint,
           style: Lx.text(context, size: 10, color: Lx.faint).copyWith(letterSpacing: 1.6)),
       Padding(
         padding: const EdgeInsets.only(top: 4, bottom: 2),
-        child: Text.rich(
-          TextSpan(children: [
-            TextSpan(text: value),
-            if (unit.isNotEmpty)
-              TextSpan(text: ' $unit', style: Lx.text(context, size: 11, color: Lx.muted)),
-          ]),
-          style: Lx.num(context, size: 26),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text.rich(
+            TextSpan(children: [
+              TextSpan(text: value),
+              if (unit.isNotEmpty)
+                TextSpan(text: ' $unit', style: Lx.text(context, size: 11, color: Lx.muted)),
+            ]),
+            style: Lx.num(context, size: 26),
+          ),
         ),
       ),
       if (hint.isNotEmpty)
