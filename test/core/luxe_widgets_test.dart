@@ -15,11 +15,11 @@ Widget _host(Widget child, {TextDirection dir = TextDirection.ltr, Locale locale
 }
 
 void main() {
-  test('status colours come from the mockup tokens', () {
+  test('status colours come from the brand tokens (option A)', () {
     expect(lxStatusColor(LxStatus.ok), const Color(0xFF8FB98B));
     expect(lxStatusColor(LxStatus.wait), const Color(0xFFC9B27A));
-    expect(lxStatusColor(LxStatus.bad), const Color(0xFFD24A4A));
-    expect(lxStatusColor(LxStatus.off), const Color(0xFF8A8A8A));
+    expect(lxStatusColor(LxStatus.bad), const Color(0xFFCA8A8A));
+    expect(lxStatusColor(LxStatus.off), const Color(0xFFA6A6A6));
   });
 
   testWidgets('status dot uses the status colour', (t) async {

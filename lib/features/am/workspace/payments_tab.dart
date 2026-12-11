@@ -262,7 +262,7 @@ class _PaymentsTabState extends State<PaymentsTab> {
             child: Text(value,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: Lx.display(context, size: 16, color: hl ? Lx.ok : Lx.ink)),
+                style: Lx.num(context, size: 16, color: hl ? Lx.ok : Lx.ink)),
           ),
         ]),
       ),
@@ -449,7 +449,7 @@ class _PaymentsTabState extends State<PaymentsTab> {
           child: Text.rich(TextSpan(children: [
             TextSpan(
                 text: amount != null ? lxFormatMoney(amount) : '${p['amount'] ?? 0}',
-                style: Lx.display(context, size: 20)),
+                style: Lx.num(context, size: 20)),
             TextSpan(text: ' $currency', style: Lx.text(context, size: 11, color: Lx.muted)),
           ])),
         ),

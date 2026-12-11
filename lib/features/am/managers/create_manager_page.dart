@@ -121,7 +121,7 @@ class _CreateManagerPageState extends State<CreateManagerPage> {
                   children: [
                     Text(AppLocalizations.of(ctx)!.createManagerCreated,
                         style: const TextStyle(
-                            fontFamily: Lx.serif,
+                            fontFamily: Lx.sans,
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
                             color: Lx.crimsonInk)),

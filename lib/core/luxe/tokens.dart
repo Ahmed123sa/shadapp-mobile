@@ -7,16 +7,19 @@ class Lx {
   Lx._();
 
   // Surfaces
-  static const Color page = Color(0xFF141313);
-  static const Color rail = Color(0xFF101010);
-  static const Color surface = Color(0xFF1B1A19);
-  static const Color sheet = Color(0xFF1A1918);
+  // Brand identity 2026: charcoal base (70%), soft white type (20%), crimson
+  // accent (10%). Crimson is only ever a fill: as text on charcoal it measures
+  // 1.92:1, so red text uses the 50% tint (crimsonInk) instead.
+  static const Color page = Color(0xFF1C1C1C);
+  static const Color rail = Color(0xFF171717);
+  static const Color surface = Color(0xFF272727);
+  static const Color sheet = Color(0xFF2E2E2E);
 
   // Ink
   static const Color ink = Color(0xFFF0F0F0);
-  static const Color ink2 = Color(0xFFB9B9B9);
-  static const Color muted = Color(0xFF8A8A8A);
-  static const Color faint = Color(0xFF808080);
+  static const Color ink2 = Color(0xFFC6C6C6); // soft white 80%
+  static const Color muted = Color(0xFFA6A6A6); // soft white 65%
+  static const Color faint = Color(0xFF999999); // lowest text step, 4.77:1 on sheet
 
   // Lines (ink at 7% / 12%)
   static const Color line = Color(0x12F0F0F0);
@@ -24,25 +27,25 @@ class Lx {
 
   // Accent + status
   static const Color crimson = Color(0xFF941414);
-  static const Color crimsonInk = Color(0xFFD24A4A);
+  static const Color crimsonInk = Color(0xFFCA8A8A); // brand crimson 50% tint, red text/icons
   static const Color ok = Color(0xFF8FB98B);
   static const Color wait = Color(0xFFC9B27A);
   static const Color tuscan = Color(0xFFA8986A);
-  static const Color danger = Color(0xFFDD8888);
+  static const Color danger = Color(0xFFCA8A8A);
 
   // Card
   static const LinearGradient cardGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [Color(0x09FFFFFF), Color(0x03FFFFFF)],
+    colors: [surface, surface],
   );
   static const LinearGradient cardApGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [Color(0x1A941414), Color(0x08941414)],
+    colors: [Color(0x24941414), Color(0x24941414)],
   );
   static const Color cardBorder = Color(0x12F0F0F0);
-  static const Color cardApBorder = Color(0x59941414);
+  static const Color cardApBorder = Color(0x61CA8A8A);
 
   // Radii
   static const double rCard = 16;
@@ -54,7 +57,7 @@ class Lx {
   static const String sans = 'LxSans';
   static const String arabic = 'LxArabic';
 
-  /// Arabic text uses Tajawal, everything else Archivo (falls back to Tajawal
+  /// Arabic text uses Tajawal, everything else Archivo SemiExpanded (falls back to Tajawal
   /// for mixed strings, like the mockup's font stack).
   static String family(BuildContext context) =>
       Localizations.localeOf(context).languageCode == 'ar' ? arabic : sans;
@@ -62,18 +65,54 @@ class Lx {
   static TextStyle text(BuildContext context, {double size = 13, FontWeight weight = FontWeight.w400, Color color = ink, double? height}) =>
       TextStyle(fontFamily: family(context), fontFamilyFallback: const [arabic, sans], fontSize: size, fontWeight: weight, color: color, height: height);
 
-  /// Display headings (Playfair in English; Tajawal bold in Arabic).
+  /// Headings. English: Playfair Display Italic from 22px up (the brand title
+  /// face), Archivo SemiBold below that where an italic serif stops being
+  /// legible. Arabic keeps Tajawal. Digits and amounts use [num], not this.
   static TextStyle display(BuildContext context, {double size = 24, Color color = ink}) {
     final ar = Localizations.localeOf(context).languageCode == 'ar';
+    if (ar) {
+      return TextStyle(
+        fontFamily: arabic,
+        fontFamilyFallback: const [sans],
+        fontSize: size,
+        fontWeight: FontWeight.w500,
+        color: color,
+        height: 1.25,
+      );
+    }
+    if (size >= 22) {
+      return TextStyle(
+        fontFamily: serif,
+        fontFamilyFallback: const [arabic],
+        fontStyle: FontStyle.italic,
+        fontSize: size,
+        fontWeight: FontWeight.w500,
+        fontVariations: const [FontVariation('wght', 500)],
+        color: color,
+        height: 1.15,
+      );
+    }
     return TextStyle(
-      fontFamily: ar ? arabic : serif,
-      fontFamilyFallback: const [arabic, serif],
+      fontFamily: sans,
+      fontFamilyFallback: const [arabic],
       fontSize: size,
-      fontWeight: FontWeight.w500,
+      fontWeight: FontWeight.w600,
       color: color,
       height: 1.25,
     );
   }
+
+  /// Amounts, counts, dates: Archivo SemiExpanded, Latin digits in both languages.
+  static TextStyle num(BuildContext context, {double size = 20, Color color = ink, FontWeight weight = FontWeight.w600}) =>
+      TextStyle(
+        fontFamily: sans,
+        fontFamilyFallback: const [arabic],
+        fontSize: size,
+        fontWeight: weight,
+        color: color,
+        height: 1.2,
+        fontFeatures: const [FontFeature.tabularFigures()],
+      );
 }
 
 /// Status of a row / chip: drives the dot colour.

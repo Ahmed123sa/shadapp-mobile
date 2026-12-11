@@ -311,7 +311,7 @@ class _SignatureEditorState extends State<SignatureEditor> {
         style: ElevatedButton.styleFrom(
           backgroundColor: Lx.crimson,
           foregroundColor: Colors.white,
-          disabledBackgroundColor: const Color(0xFF2A2827),
+          disabledBackgroundColor: Lx.sheet,
           disabledForegroundColor: Lx.faint,
           minimumSize: const Size.fromHeight(48),
           shape: const StadiumBorder(),

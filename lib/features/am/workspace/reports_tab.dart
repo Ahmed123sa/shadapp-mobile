@@ -341,7 +341,7 @@ class _ReportsTabState extends State<ReportsTab> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFF1B1A19),
+        color: Lx.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: act ? const Color(0x59941414) : Lx.line),
       ),
@@ -356,7 +356,7 @@ class _ReportsTabState extends State<ReportsTab> {
             textDirection: TextDirection.ltr,
             child: Text.rich(
               TextSpan(children: [
-                TextSpan(text: value, style: Lx.display(context, size: 26)),
+                TextSpan(text: value, style: Lx.num(context, size: 26)),
                 if (unit.isNotEmpty)
                   TextSpan(text: ' $unit', style: Lx.text(context, size: 11, color: Lx.muted)),
               ]),
@@ -623,7 +623,7 @@ class _ReportsTabState extends State<ReportsTab> {
               Directionality(
                 textDirection: TextDirection.ltr,
                 child: Text(useStats ? lxFormatMoney(_toDouble(items[i]['revenue'])) : '—',
-                    style: Lx.display(context, size: 15)),
+                    style: Lx.num(context, size: 15)),
               ),
             ]),
           ),

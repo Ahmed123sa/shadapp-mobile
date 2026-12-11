@@ -3,6 +3,7 @@ import 'dart:ui' show ImageFilter;
 import 'package:flutter/material.dart';
 import '../../core/luxe/tokens.dart';
 import '../../core/theme.dart' show ShadColors;
+import '../../core/widgets/shad_brand.dart';
 
 // Shared look of the login mockup (design/mobile/login-mobile-mockup.html),
 // used by the forgot-password screen so both screens are the same "card on a
@@ -86,7 +87,7 @@ class _AuthBackdropState extends State<AuthBackdrop> with TickerProviderStateMix
       Positioned(
         bottom: -50,
         left: -30,
-        child: Container(width: 120, height: 120, decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0x14D4AF37))),
+        child: Container(width: 120, height: 120, decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0x14F0F0F0))),
       ),
       widget.child,
     ]);
@@ -109,9 +110,9 @@ class AuthCard extends StatelessWidget {
             decoration: BoxDecoration(
               color: const Color(0xB31E1E1E),
               borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: const Color(0x29D4AF37)),
+              border: Border.all(color: const Color(0x29F0F0F0)),
               boxShadow: const [
-                BoxShadow(color: Color(0x0FD4AF37), blurRadius: 40, spreadRadius: -5),
+                BoxShadow(color: Color(0x0FF0F0F0), blurRadius: 40, spreadRadius: -5),
                 BoxShadow(color: Color(0x4D000000), blurRadius: 20, offset: Offset(0, 10)),
               ],
             ),
@@ -121,8 +122,7 @@ class AuthCard extends StatelessWidget {
       );
 }
 
-/// Mockup `.logo` (72px, r14, #161616, "d." serif italic 46) + h1 "Shad."
-/// (serif 34, spacing .04em, crimson-ink ".").
+/// Brand mark in a 72px tile plus the white "Shad." wordmark (no red dot).
 class AuthLogo extends StatelessWidget {
   const AuthLogo({super.key});
   @override
@@ -133,27 +133,14 @@ class AuthLogo extends StatelessWidget {
           height: 72,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: const Color(0xFF161616),
+            color: Lx.surface,
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: const Color(0x14F0F0F0)),
+            border: Border.all(color: Lx.line2),
           ),
-          child: const Text.rich(
-            TextSpan(children: [
-              TextSpan(text: 'd'),
-              TextSpan(text: '.', style: TextStyle(fontStyle: FontStyle.normal, color: Lx.crimsonInk)),
-            ]),
-            style: TextStyle(fontFamily: Lx.serif, fontStyle: FontStyle.italic, fontSize: 46, height: 1, color: Lx.ink),
-          ),
+          child: const ShadBrand(ShadBrandKind.mark, height: 38),
         ),
-        const SizedBox(height: 12),
-        const Text.rich(
-          TextSpan(children: [
-            TextSpan(text: 'Shad'),
-            TextSpan(text: '.', style: TextStyle(color: Lx.crimsonInk)),
-          ]),
-          textAlign: TextAlign.center,
-          style: TextStyle(fontFamily: Lx.serif, fontSize: 34, fontWeight: FontWeight.w500, letterSpacing: 1.36, color: Lx.ink),
-        ),
+        const SizedBox(height: 14),
+        const ShadBrand(ShadBrandKind.wordmark, key: ValueKey('auth-wordmark'), height: 34),
       ]);
 }
 
@@ -190,7 +177,7 @@ Widget authField(
         border: const OutlineInputBorder(borderRadius: radius, borderSide: BorderSide(color: Lx.line2)),
         enabledBorder: const OutlineInputBorder(borderRadius: radius, borderSide: BorderSide(color: Lx.line2)),
         disabledBorder: const OutlineInputBorder(borderRadius: radius, borderSide: BorderSide(color: Lx.line2)),
-        focusedBorder: const OutlineInputBorder(borderRadius: radius, borderSide: BorderSide(color: Color(0x80D4AF37))),
+        focusedBorder: const OutlineInputBorder(borderRadius: radius, borderSide: BorderSide(color: Color(0x80F0F0F0))),
       ),
     ),
   ]);
@@ -258,7 +245,7 @@ Widget authNotice(BuildContext context, String text, {required bool ok, Key? key
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: ok ? const Color(0x598FB98B) : const Color(0x33941414)),
       ),
-      child: Text(text, style: Lx.text(context, size: ok ? 12.5 : 12, color: ok ? Lx.ink : const Color(0xFFD4AF37), height: 1.6)),
+      child: Text(text, style: Lx.text(context, size: ok ? 12.5 : 12, color: ok ? Lx.ink : Lx.crimsonInk, height: 1.6)),
     );
 
 class _Dot {
@@ -276,7 +263,7 @@ class _DotPainter extends CustomPainter {
     for (final p in dots) {
       final px = ((p.x + p.speedX * t * 200 + sin(t * 2 * pi + p.phase) * 0.02) % 1.0) * size.width;
       final py = ((p.y + p.speedY * t * 200 + cos(t * 2 * pi + p.phase) * 0.02) % 1.0) * size.height;
-      paint.color = const Color(0xFFD4AF37).withAlpha((p.opacity * 255).toInt());
+      paint.color = const Color(0xFFF0F0F0).withAlpha((p.opacity * 255).toInt());
       canvas.drawCircle(Offset(px, py), p.size, paint);
     }
   }

@@ -16,6 +16,7 @@ import '../../core/remote_config_service.dart';
 import '../../core/router.dart' show homeLocationForRole;
 import '../../core/theme.dart';
 import '../../providers/auth_provider.dart';
+import '../../core/widgets/shad_brand.dart';
 import 'shad_login_motion.dart';
 
 class LoginPage extends StatefulWidget {
@@ -353,53 +354,24 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
                                   child: Column(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      // ── Luxe mark: "d." in a dark rounded square ──
+                                      // ── Brand mark in a dark rounded tile ──
                                       Container(
                                         key: const ValueKey('login-logo'),
                                         width: 72,
                                         height: 72,
                                         alignment: Alignment.center,
                                         decoration: BoxDecoration(
-                                          color: const Color(0xFF161616),
+                                          color: Lx.surface,
                                           borderRadius: BorderRadius.circular(14),
-                                          border: Border.all(color: Lx.line),
+                                          border: Border.all(color: Lx.line2),
                                         ),
-                                        child: Text.rich(
-                                          const TextSpan(children: [
-                                            TextSpan(text: 'd'),
-                                            TextSpan(
-                                                text: '.',
-                                                style: TextStyle(
-                                                    fontStyle: FontStyle.normal,
-                                                    color: Lx.crimsonInk)),
-                                          ]),
-                                          style: const TextStyle(
-                                            fontFamily: Lx.serif,
-                                            fontStyle: FontStyle.italic,
-                                            fontSize: 46,
-                                            height: 1,
-                                            color: Lx.ink,
-                                          ),
-                                        ),
+                                        child: const ShadBrand(ShadBrandKind.mark, height: 38),
                                       ),
-                                      const SizedBox(height: 12),
+                                      const SizedBox(height: 14),
 
-                                      // ── Shad.: still, white with the crimson dot ──
-                                      const Text.rich(
-                                        TextSpan(children: [
-                                          TextSpan(text: 'Shad'),
-                                          TextSpan(
-                                              text: '.', style: TextStyle(color: Lx.crimsonInk)),
-                                        ]),
-                                        key: ValueKey('login-title'),
-                                        style: TextStyle(
-                                          fontSize: 34,
-                                          fontWeight: FontWeight.w500,
-                                          letterSpacing: 1.4,
-                                          color: Colors.white,
-                                          fontFamily: Lx.serif,
-                                        ),
-                                      ),
+                                      // ── "Shad." wordmark: still, all white, no red dot ──
+                                      const ShadBrand(ShadBrandKind.wordmark,
+                                          key: ValueKey('login-title'), height: 34),
 
                                       // ── "Shorter Road.": a twisted line that straightens into the word ──
                                       Align(

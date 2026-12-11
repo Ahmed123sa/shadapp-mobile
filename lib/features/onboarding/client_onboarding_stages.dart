@@ -31,7 +31,7 @@ ButtonStyle _primaryStyle() => ElevatedButton.styleFrom(
       minimumSize: const Size.fromHeight(48),
       shape: const StadiumBorder(),
       elevation: 0,
-      disabledBackgroundColor: const Color(0xFF2A2827),
+      disabledBackgroundColor: Lx.sheet,
       disabledForegroundColor: Lx.faint,
     );
 

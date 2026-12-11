@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../luxe/lx_icons.dart';
 import '../../luxe/tokens.dart';
+import '../shad_brand.dart';
 
 /// Luxe widget library (Plan 1, س٠). Every widget takes an optional [key];
 /// screens give them fixed ValueKeys so tests survive re-skins.
@@ -177,7 +178,7 @@ class LuxeKpiTile extends StatelessWidget {
           border: Border.all(color: Lx.cardBorder),
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(value, style: Lx.display(context, size: 26)),
+          Text(value, style: Lx.num(context, size: 26)),
           const SizedBox(height: 4),
           Text(label, style: Lx.text(context, size: 11, color: Lx.muted)),
         ]),
@@ -589,14 +590,7 @@ class LuxeTopBar extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
       child: Row(children: [
-        const Text.rich(
-          TextSpan(children: [
-            TextSpan(text: 'd'),
-            TextSpan(text: '.', style: TextStyle(fontStyle: FontStyle.normal, color: Lx.crimsonInk)),
-          ]),
-          key: ValueKey('lx-brand'),
-          style: TextStyle(fontFamily: Lx.serif, fontStyle: FontStyle.italic, fontSize: 30, height: 1, color: Lx.ink),
-        ),
+        const ShadBrand(ShadBrandKind.mark, key: ValueKey('lx-brand'), height: 28),
         // Mockup `.co`: max-width 130, no flex — it used to be Flexible and
         // split the free space with the Spacer below, which parked the bell
         // and avatar mid-way instead of at the edge.
@@ -701,14 +695,7 @@ class LuxePageTitle extends StatelessWidget {
     final style = Lx.display(context, size: 26);
     return Padding(
       padding: const EdgeInsets.only(top: 4, bottom: 16),
-      child: Text.rich(
-        TextSpan(children: [
-          TextSpan(text: text),
-          TextSpan(text: '.', style: style.copyWith(color: Lx.crimsonInk, fontStyle: FontStyle.normal)),
-        ]),
-        key: const ValueKey('lx-page-title'),
-        style: style,
-      ),
+      child: Text(text, key: const ValueKey('lx-page-title'), style: style),
     );
   }
 }
@@ -732,7 +719,7 @@ class LuxeAmount extends StatelessWidget {
   Widget build(BuildContext context) => Directionality(
         textDirection: TextDirection.ltr,
         child: Text.rich(TextSpan(children: [
-          TextSpan(text: value, style: Lx.display(context, size: size)),
+          TextSpan(text: value, style: Lx.num(context, size: size)),
           TextSpan(text: ' $currency', style: Lx.text(context, size: 11, color: Lx.muted)),
         ])),
       );

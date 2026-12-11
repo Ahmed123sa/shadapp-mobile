@@ -69,7 +69,7 @@ class PaymentDetailSheet extends StatelessWidget {
           Directionality(
             textDirection: TextDirection.ltr,
             child: Text.rich(TextSpan(children: [
-              TextSpan(text: amt != null ? lxFormatMoney(amt) : amount, style: Lx.display(context, size: 28)),
+              TextSpan(text: amt != null ? lxFormatMoney(amt) : amount, style: Lx.num(context, size: 28)),
               TextSpan(text: ' $currency', style: Lx.text(context, size: 12, color: Lx.muted)),
             ])),
           ),

@@ -135,7 +135,7 @@ class MeetingChip extends StatelessWidget {
                 decoration: const BoxDecoration(border: BorderDirectional(end: BorderSide(color: Lx.line))),
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
                   Text(DateFormat.MMM(locale).format(when).toUpperCase(), style: Lx.text(context, size: 9.5, color: dim ? Lx.faint : Lx.crimsonInk).copyWith(letterSpacing: 1.9)),
-                  Text('${when.day}', style: Lx.display(context, size: 26).copyWith(height: 1.1)),
+                  Text('${when.day}', style: Lx.num(context, size: 26).copyWith(height: 1.1)),
                 ]),
               ),
             if (when != null) const SizedBox(width: 12),

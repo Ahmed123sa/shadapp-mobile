@@ -173,7 +173,7 @@ Widget _sendButton(String label, ValueNotifier<bool> uploadingNotifier, VoidCall
           style: ElevatedButton.styleFrom(
             backgroundColor: Lx.crimson,
             foregroundColor: Colors.white,
-            disabledBackgroundColor: const Color(0xFF2A2827),
+            disabledBackgroundColor: Lx.sheet,
             minimumSize: const Size.fromHeight(48),
             shape: const StadiumBorder(),
             elevation: 0,

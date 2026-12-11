@@ -188,7 +188,7 @@ class _ContractDetailSheetState extends State<ContractDetailSheet> {
                         fontSize: 17,
                         fontWeight: FontWeight.w600,
                         color: Lx.ink2,
-                        fontFamily: Lx.serif)),
+                        fontFamily: Lx.sans)),
                 if (c['contract_type'] == 'additional')
                   Padding(
                     padding: const EdgeInsets.only(top: 6),
@@ -236,7 +236,7 @@ class _ContractDetailSheetState extends State<ContractDetailSheet> {
                         fontSize: 22,
                         fontWeight: FontWeight.w600,
                         color: Lx.ink,
-                        fontFamily: Lx.serif)),
+                        fontFamily: Lx.sans)),
                 if (widget.clientType == 'business')
                   Padding(
                     padding: const EdgeInsets.only(top: 2),

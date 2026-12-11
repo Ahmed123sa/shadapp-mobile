@@ -246,7 +246,7 @@ class _ContractsTabState extends State<ContractsTab> {
             child: Text.rich(TextSpan(children: [
               TextSpan(
                   text: amt != null ? lxFormatMoney(amt) : '${c['value'] ?? 0}',
-                  style: Lx.display(ctx, size: 20)),
+                  style: Lx.num(ctx, size: 20)),
               TextSpan(
                   text: ' ${c['currency'] ?? 'SAR'}',
                   style: Lx.text(ctx, size: 11, color: Lx.muted)),
@@ -811,7 +811,7 @@ class _ContractsTabState extends State<ContractsTab> {
                       child: Text.rich(TextSpan(children: [
                         TextSpan(
                             text: amt != null ? lxFormatMoney(amt) : '${c['value'] ?? 0}',
-                            style: Lx.display(context, size: 20)),
+                            style: Lx.num(context, size: 20)),
                         TextSpan(
                             text: ' ${c['currency'] as String? ?? 'SAR'}',
                             style: Lx.text(context, size: 11, color: Lx.muted)),
