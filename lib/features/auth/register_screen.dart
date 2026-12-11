@@ -5,12 +5,13 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:shadapp_client/generated/app_localizations.dart';
 
 import '../../core/locale_provider.dart';
+import '../../core/luxe/tokens.dart';
 import '../../core/theme.dart';
+import '../../core/widgets/shad_brand.dart';
 
 /// Self-service signup for new client companies.
 ///
@@ -309,22 +310,13 @@ class _RegisterScreenState extends State<RegisterScreen> with TickerProviderStat
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Center(
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(14),
-                    child: Image.asset('assets/images/logo.jpg',
-                        width: 60, height: 60, fit: BoxFit.contain),
-                  ),
+                  child: const ShadBrand(ShadBrandKind.wordmark, height: 40),
                 ),
                 const SizedBox(height: 16),
                 Text(
                   l10n.register_title,
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.playfairDisplay(
-                    fontSize: 22,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.white,
-                    letterSpacing: 0.5,
-                  ),
+                  style: Lx.display(context, size: 22),
                 ),
                 const SizedBox(height: 8),
                 Text(
@@ -781,11 +773,7 @@ class _SuccessDialogState extends State<_SuccessDialog> with SingleTickerProvide
                 Text(
                   l10n.register_successTitle,
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.playfairDisplay(
-                    fontSize: 19,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.white,
-                  ),
+                  style: Lx.display(context, size: 19),
                 ),
                 const SizedBox(height: 10),
                 Text(

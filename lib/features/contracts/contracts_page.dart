@@ -423,7 +423,7 @@ class _ContractsPageState extends State<ContractsPage> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Lx.crimson,
                       foregroundColor: Colors.white,
-                      disabledBackgroundColor: const Color(0xFF2A2827),
+                      disabledBackgroundColor: Lx.sheet,
                       disabledForegroundColor: Lx.faint,
                       elevation: 0,
                       padding: const EdgeInsets.symmetric(horizontal: 13),

@@ -187,7 +187,7 @@ class AllMeetingsSheet extends StatelessWidget {
                                   style: Lx.text(context, size: 9.5, color: Lx.crimsonInk)
                                       .copyWith(letterSpacing: 1.9)),
                               Text(dt == null ? '' : '${dt.day}',
-                                  style: Lx.display(context, size: 26).copyWith(height: 1.1)),
+                                  style: Lx.num(context, size: 26).copyWith(height: 1.1)),
                             ]),
                           ),
                           const SizedBox(width: 12),

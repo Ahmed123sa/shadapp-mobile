@@ -32,7 +32,7 @@ class PaymentBanner extends StatelessWidget {
     String? subtitle;
 
     if (isDirectRequest) {
-      bgColor = const Color(0x14D4AF37);
+      bgColor = const Color(0x14F0F0F0);
       borderColor = ShadColors.gold;
       textColor = ShadColors.gold;
       icon = Icons.request_quote;
@@ -45,7 +45,7 @@ class PaymentBanner extends StatelessWidget {
       title = l10n.overduePaymentTitle(amount, currency);
       subtitle = installmentLabel ?? _formatDate(dueDate, l10n);
     } else if (status == 'scheduled') {
-      bgColor = const Color(0x14D4AF37);
+      bgColor = const Color(0x14F0F0F0);
       borderColor = ShadColors.gold;
       textColor = ShadColors.gold;
       icon = Icons.schedule_send;

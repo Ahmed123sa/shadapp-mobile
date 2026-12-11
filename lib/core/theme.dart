@@ -7,13 +7,15 @@ class ShadColors {
   static const Color black = Color(0xFF1C1C1C);
   static const Color crimson = Color(0xFF941414);
   static const Color whiteSoft = Color(0xFFF0F0F0);
-  static const Color gold = Color(0xFFD4AF37);
+  // Brand identity 2026 has no gold: 'gold' now resolves to soft white so
+  // screens not yet migrated to Lx follow the palette.
+  static const Color gold = Color(0xFFF0F0F0);
 
   // Surfaces
   static const Color surface = Color(0xFF1C1C1C);
   static const Color surfaceDarker = Color(0xFF0D0D0D);
   static const Color panelBg = Color(0xFF111111);
-  static const Color card = Color(0xFF1E1E1E);
+  static const Color card = Color(0xFF272727);
   static const Color cardAlt = Color(0xFF181818);
   static const Color cardBorder = Color(0xFF2A2A2A);
   static const Color borderLight = Color(0xFF333333);
@@ -21,8 +23,8 @@ class ShadColors {
 
   // Text
   static const Color textPrimary = Color(0xFFF0F0F0);
-  static const Color textSecondary = Color(0xFFA0A0A0);
-  static const Color textDisabled = Color(0xFF606060);
+  static const Color textSecondary = Color(0xFFA6A6A6);
+  static const Color textDisabled = Color(0xFF868686);
   static const Color textOnCrimson = Color(0xFFF0F0F0);
 
   // Accent
@@ -31,11 +33,11 @@ class ShadColors {
   static const Color accentDark = Color(0xFF6B0E0E);
 
   // Semantic
-  static const Color success = Color(0xFF22C55E);
+  static const Color success = Color(0xFF8FB98B);
   static const Color successLight = Color(0xFF1A3A2A);
-  static const Color warning = Color(0xFFEAB308);
+  static const Color warning = Color(0xFFC9B27A);
   static const Color warningLight = Color(0xFF3A3520);
-  static const Color error = Color(0xFFEF4444);
+  static const Color error = Color(0xFFCA8A8A);
   static const Color errorLight = Color(0xFF3A2020);
   static const Color blue = Color(0xFF60A5FA);
   static const Color purple = Color(0xFFA78BFA);
@@ -44,12 +46,12 @@ class ShadColors {
   // Input
   static const Color inputFill = Color(0xFF2A2A2A);
   static const Color inputBorder = Color(0xFF3A3A3A);
-  static const Color inputFocused = Color(0xFFD4AF37);
+  static const Color inputFocused = Color(0xFFF0F0F0);
 
   // Additions from redesign
   static const Color surfaceLighter = Color(0xFF2A2A2A);
   static const Color avatarBorder = Color(0xFF941414);
-  static const Color cardGoldBorder = Color(0xFFD4AF37);
+  static const Color cardGoldBorder = Color(0x33F0F0F0);
   static const Color online = Color(0xFF22C55E);
 
   // Chat-specific colors
@@ -66,14 +68,14 @@ class ShadColors {
   static const Color managerBubble = Color(0xFF1E2A3A);
   static const Color subUserBubble = Color(0xFF2A1E1E);
   static const Color managerNameColor = Color(0xFF85B7EB);
-  static const Color subUserNameColor = Color(0xFFD4AF37);
+  static const Color subUserNameColor = Color(0xFFCA8A8A);
 
   // Gold variants for approval cards
-  static const Color goldSoft = Color(0x23D4AF37);
-  static const Color goldBorder = Color(0x4DD4AF37);
+  static const Color goldSoft = Color(0x14F0F0F0);
+  static const Color goldBorder = Color(0x33F0F0F0);
 
   // Text variants for chat
-  static const Color textMuted = Color(0xFF555555);
+  static const Color textMuted = Color(0xFF868686);
   static const Color textDim = Color(0xFF9A9A96);
   static const Color crimsonSoft = Color(0x2E941414);
   static const Color crimsonBorder = Color(0x52941414);
@@ -216,7 +218,7 @@ ThemeData shadTheme() {
       secondary: ShadColors.cardBorder,
       onSecondary: ShadColors.textPrimary,
       error: ShadColors.error,
-      onError: ShadColors.textOnCrimson,
+      onError: ShadColors.black,
       surface: ShadColors.black,
       onSurface: ShadColors.textPrimary,
     ),

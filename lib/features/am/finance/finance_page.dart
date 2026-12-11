@@ -169,7 +169,7 @@ class _FinancePageState extends State<FinancePage> {
             child: Directionality(
               textDirection: TextDirection.ltr,
               child: Text.rich(TextSpan(children: [
-                TextSpan(text: value, style: Lx.display(context, size: 26)),
+                TextSpan(text: value, style: Lx.num(context, size: 26)),
                 if (unit.isNotEmpty) TextSpan(text: ' $unit', style: Lx.text(context, size: 11, color: Lx.muted)),
               ])),
             ),
@@ -225,7 +225,6 @@ class _FinancePageState extends State<FinancePage> {
                 Text.rich(
                   TextSpan(children: [
                     TextSpan(text: l10n.financeTitle),
-                    TextSpan(text: '.', style: Lx.display(context, size: 28).copyWith(color: Lx.crimsonInk, fontStyle: FontStyle.normal)),
                   ]),
                   key: const ValueKey('lx-page-title'),
                   style: Lx.display(context, size: 28).copyWith(height: 1.2),
@@ -391,7 +390,7 @@ class _FinancePageState extends State<FinancePage> {
         Directionality(
           textDirection: TextDirection.ltr,
           child: Text.rich(TextSpan(children: [
-            TextSpan(text: lxFormatMoney(_n(p['amount'])), style: Lx.display(context, size: 20)),
+            TextSpan(text: lxFormatMoney(_n(p['amount'])), style: Lx.num(context, size: 20)),
             TextSpan(text: ' ${p['currency'] ?? 'SAR'}', style: Lx.text(context, size: 11, color: Lx.muted)),
           ])),
         ),

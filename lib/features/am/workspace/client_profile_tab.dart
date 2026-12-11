@@ -258,7 +258,7 @@ class _ClientProfileTabState extends State<ClientProfileTab> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(label.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis, style: Lx.text(context, size: 10, color: Lx.faint).copyWith(letterSpacing: 1.4)),
         const SizedBox(height: 4),
-        Directionality(textDirection: TextDirection.ltr, child: Text(value, style: Lx.display(context, size: 20, color: hl ? Lx.ok : Lx.ink))),
+        Directionality(textDirection: TextDirection.ltr, child: Text(value, style: Lx.num(context, size: 20, color: hl ? Lx.ok : Lx.ink))),
         if (sub.isNotEmpty) ...[
           const SizedBox(height: 2),
           Text(sub, style: Lx.text(context, size: 11, color: Lx.muted)),

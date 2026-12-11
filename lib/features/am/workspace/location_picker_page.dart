@@ -130,7 +130,7 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
           icon: const Icon(Icons.arrow_forward_ios, size: 18),
           onPressed: () => Navigator.pop(context),
         ),
-        title: Text(l10n.locationPickerTitle, style: const TextStyle(fontFamily: Lx.serif, fontSize: 16, fontWeight: FontWeight.w700)),
+        title: Text(l10n.locationPickerTitle, style: const TextStyle(fontFamily: Lx.sans, fontSize: 16, fontWeight: FontWeight.w700)),
       ),
       body: Column(
         children: [

@@ -170,7 +170,6 @@ class _StaffPageState extends State<StaffPage> {
           Text.rich(
             TextSpan(children: [
               TextSpan(text: l10n.staffNavTitle),
-              TextSpan(text: '.', style: h1.copyWith(color: Lx.crimsonInk, fontStyle: FontStyle.normal)),
             ]),
             key: const ValueKey('lx-page-title'),
             style: h1,

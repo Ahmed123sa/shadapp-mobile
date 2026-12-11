@@ -50,7 +50,7 @@ ThemeData luxeTheme({bool arabic = false}) {
       scrolledUnderElevation: 0,
       centerTitle: false,
       surfaceTintColor: Colors.transparent,
-      titleTextStyle: TextStyle(fontFamily: Lx.serif, fontFamilyFallback: const [Lx.arabic], fontSize: 20, fontWeight: FontWeight.w500, color: Lx.ink),
+      titleTextStyle: TextStyle(fontFamily: Lx.sans, fontFamilyFallback: const [Lx.arabic], fontSize: 20, fontWeight: FontWeight.w600, color: Lx.ink),
     ),
     cardTheme: CardThemeData(
       color: Lx.surface,
@@ -156,7 +156,7 @@ ThemeData luxeTheme({bool arabic = false}) {
         borderRadius: BorderRadius.circular(Lx.rSheet),
         side: const BorderSide(color: Lx.line),
       ),
-      titleTextStyle: TextStyle(fontFamily: Lx.serif, fontFamilyFallback: const [Lx.arabic], fontSize: 20, fontWeight: FontWeight.w500, color: Lx.ink),
+      titleTextStyle: TextStyle(fontFamily: Lx.sans, fontFamilyFallback: const [Lx.arabic], fontSize: 20, fontWeight: FontWeight.w600, color: Lx.ink),
       contentTextStyle: ts(13.5, c: Lx.ink2),
     ),
     bottomSheetTheme: const BottomSheetThemeData(

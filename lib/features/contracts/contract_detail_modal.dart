@@ -214,7 +214,7 @@ class _ContractDetailModalState extends State<ContractDetailModal> {
                 child: Text.rich(TextSpan(children: [
                   TextSpan(
                       text: amt != null ? lxFormatMoney(amt) : '${c['value']}',
-                      style: Lx.display(context, size: 20)),
+                      style: Lx.num(context, size: 20)),
                   TextSpan(text: ' $currency', style: Lx.text(context, size: 11, color: Lx.muted)),
                 ])),
               ),
@@ -432,7 +432,7 @@ class _ContractDetailModalState extends State<ContractDetailModal> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Lx.crimson,
                     foregroundColor: Colors.white,
-                    disabledBackgroundColor: const Color(0xFF2A2827),
+                    disabledBackgroundColor: Lx.sheet,
                     disabledForegroundColor: Lx.faint,
                     minimumSize: const Size.fromHeight(48),
                     shape: const StadiumBorder(),

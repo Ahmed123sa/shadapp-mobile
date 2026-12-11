@@ -190,7 +190,7 @@ Widget buildReportKpiCard((String, String, String, Color, String, bool) k) {
             Text(label, style: const TextStyle(fontSize: 9.5, color: Lx.muted)),
             const SizedBox(height: 5),
             Text(value, style: TextStyle(
-              fontFamily: 'Playfair Display',
+              fontFamily: Lx.sans,
               fontSize: kind == 'revenue' ? 16 : 20,
               fontWeight: FontWeight.w700,
               color: kind == 'pending' ? Lx.danger : Lx.ink,

@@ -49,6 +49,7 @@ flutter:
   assets:
     - assets/
     - assets/images/
+    - assets/images/brand/
     - assets/env.txt
   # Luxe fonts (Plan 1). Registered under Lx* names on purpose: the old
   # 'PlayfairDisplay'/'Archivo' strings scattered in the code must keep
@@ -61,19 +62,19 @@ flutter:
           weight: 500
         - asset: assets/fonts/PlayfairDisplay_600SemiBold.ttf
           weight: 600
-        - asset: assets/fonts/PlayfairDisplay_400Regular_Italic.ttf
+        # Brand titles are Playfair Display Italic (variable wght axis).
+        - asset: assets/fonts/PlayfairDisplay_Italic_Variable.ttf
           style: italic
-        - asset: assets/fonts/PlayfairDisplay_500Medium_Italic.ttf
-          weight: 500
-          style: italic
+    # Brand body/number face: Archivo SemiExpanded. The brand pack has no
+    # upright Bold, so w700 maps to the SemiBold file on purpose.
     - family: LxSans
       fonts:
-        - asset: assets/fonts/Archivo_400Regular.ttf
-        - asset: assets/fonts/Archivo_500Medium.ttf
+        - asset: assets/fonts/ArchivoSemiExpanded_400Regular.ttf
+        - asset: assets/fonts/ArchivoSemiExpanded_500Medium.ttf
           weight: 500
-        - asset: assets/fonts/Archivo_600SemiBold.ttf
+        - asset: assets/fonts/ArchivoSemiExpanded_600SemiBold.ttf
           weight: 600
-        - asset: assets/fonts/Archivo_700Bold.ttf
+        - asset: assets/fonts/ArchivoSemiExpanded_600SemiBold.ttf
           weight: 700
     - family: LxArabic
       fonts:

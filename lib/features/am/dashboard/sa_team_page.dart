@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/api_client.dart';
+import '../../../core/luxe/tokens.dart';
 import '../../../core/theme.dart';
 import '../../../models/manager.dart';
 import '../../../providers/manager_provider.dart';
@@ -73,12 +74,12 @@ class _SaTeamPageState extends State<SaTeamPage> {
               padding: const EdgeInsets.all(16),
               children: [
                 Row(children: [
-                  Flexible(child: Text(l10n.amNavTeam, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: ShadColors.textPrimary, fontFamily: 'Archivo'), maxLines: 1, overflow: TextOverflow.ellipsis)),
+                  Flexible(child: Text(l10n.amNavTeam, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: ShadColors.textPrimary, fontFamily: Lx.sans), maxLines: 1, overflow: TextOverflow.ellipsis)),
                   const SizedBox(width: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                     decoration: BoxDecoration(color: ShadColors.crimson.withAlpha(30), borderRadius: BorderRadius.circular(10)),
-                    child: Text('${_managers.length}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: ShadColors.gold, fontFamily: 'PlayfairDisplay')),
+                    child: Text('${_managers.length}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: ShadColors.gold, fontFamily: Lx.sans)),
                   ),
                   const Spacer(),
                   // Company staff (STAFF_TEAMS_PLAN.md) — a separate list from
@@ -93,7 +94,7 @@ class _SaTeamPageState extends State<SaTeamPage> {
                       child: Row(children: [
                         const Icon(Icons.badge_outlined, size: 12, color: ShadColors.gold),
                         const SizedBox(width: 4),
-                        Text(l10n.staffManageButton, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: ShadColors.gold, fontFamily: 'Archivo')),
+                        Text(l10n.staffManageButton, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: ShadColors.gold, fontFamily: Lx.sans)),
                       ]),
                     ),
                   ),
@@ -112,7 +113,7 @@ class _SaTeamPageState extends State<SaTeamPage> {
                       child: Row(children: [
                         const Icon(Icons.settings, size: 12, color: ShadColors.gold),
                         const SizedBox(width: 4),
-                        Text(l10n.saTeamManage, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: ShadColors.gold, fontFamily: 'Archivo')),
+                        Text(l10n.saTeamManage, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: ShadColors.gold, fontFamily: Lx.sans)),
                       ]),
                     ),
                   ),
@@ -123,7 +124,7 @@ class _SaTeamPageState extends State<SaTeamPage> {
                 if (_filteredManagers.isEmpty)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 40),
-                    child: Center(child: Text(l10n.saTeamNoManagers, style: const TextStyle(fontSize: 13, color: ShadColors.textDisabled, fontFamily: 'Archivo'))),
+                    child: Center(child: Text(l10n.saTeamNoManagers, style: const TextStyle(fontSize: 13, color: ShadColors.textDisabled, fontFamily: Lx.sans))),
                   )
                 else
                   ..._filteredManagers.map((m) => _managerCard(m)),
@@ -135,11 +136,11 @@ class _SaTeamPageState extends State<SaTeamPage> {
   Widget _buildSearchBar() {
     return TextField(
       controller: _searchController,
-      style: const TextStyle(fontSize: 13, color: ShadColors.textPrimary, fontFamily: 'Archivo'),
+      style: const TextStyle(fontSize: 13, color: ShadColors.textPrimary, fontFamily: Lx.sans),
       textDirection: Localizations.localeOf(context).languageCode == 'ar' ? TextDirection.rtl : TextDirection.ltr,
       decoration: InputDecoration(
         hintText: AppLocalizations.of(context)!.saTeamSearchHintPhone,
-        hintStyle: TextStyle(color: ShadColors.textDisabled, fontSize: 12, fontFamily: 'Archivo'),
+        hintStyle: TextStyle(color: ShadColors.textDisabled, fontSize: 12, fontFamily: Lx.sans),
         prefixIcon: const Icon(Icons.search, size: 18, color: ShadColors.textSecondary),
         suffixIcon: _searchController.text.isNotEmpty
             ? IconButton(
@@ -192,16 +193,16 @@ class _SaTeamPageState extends State<SaTeamPage> {
               radius: 18,
               backgroundColor: ShadColors.crimson,
               backgroundImage: avatarUrl != null ? NetworkImage(_api.resolveFileUrl(avatarUrl)) : null,
-              child: avatarUrl == null ? Text(initials, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: ShadColors.gold, fontFamily: 'Archivo')) : null,
+              child: avatarUrl == null ? Text(initials, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: ShadColors.gold, fontFamily: Lx.sans)) : null,
             ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(name, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: ShadColors.textPrimary, fontFamily: 'Archivo')),
+                Text(name, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: ShadColors.textPrimary, fontFamily: Lx.sans)),
                 const SizedBox(height: 2),
-                Text(email, style: const TextStyle(fontSize: 10, color: ShadColors.textSecondary, fontFamily: 'Archivo')),
+                Text(email, style: const TextStyle(fontSize: 10, color: ShadColors.textSecondary, fontFamily: Lx.sans)),
                 if (phone != null && phone.isNotEmpty)
-                  Text(phone, style: const TextStyle(fontSize: 10, color: ShadColors.textDisabled, fontFamily: 'Archivo')),
+                  Text(phone, style: const TextStyle(fontSize: 10, color: ShadColors.textDisabled, fontFamily: Lx.sans)),
               ]),
             ),
             Container(
@@ -213,7 +214,7 @@ class _SaTeamPageState extends State<SaTeamPage> {
               child: Row(children: [
                 const Icon(Icons.people, size: 12, color: ShadColors.sent),
                 const SizedBox(width: 4),
-                Text('$clientCount', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: ShadColors.sent, fontFamily: 'PlayfairDisplay')),
+                Text('$clientCount', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: ShadColors.sent, fontFamily: Lx.sans)),
               ]),
             ),
             const SizedBox(width: 4),

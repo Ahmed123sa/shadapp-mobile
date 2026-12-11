@@ -106,7 +106,7 @@ class _SignaturePadScreenState extends State<SignaturePadScreen> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: Lx.crimson,
                 foregroundColor: Colors.white,
-                disabledBackgroundColor: const Color(0xFF2A2827),
+                disabledBackgroundColor: Lx.sheet,
                 disabledForegroundColor: Lx.faint,
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 shape: const StadiumBorder(),

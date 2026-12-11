@@ -102,7 +102,7 @@ Widget _kpi(BuildContext context, String label, String value, String hint,
             if (unit.isNotEmpty)
               TextSpan(text: ' $unit', style: Lx.text(context, size: 11, color: Lx.muted)),
           ]),
-          style: Lx.display(context, size: 26),
+          style: Lx.num(context, size: 26),
         ),
       ),
       if (hint.isNotEmpty)
@@ -481,7 +481,7 @@ Widget _managerRow(
         ),
         if (revenue != null)
           Text.rich(TextSpan(children: [
-            TextSpan(text: lxFormatMoney(revenue), style: Lx.display(context, size: 15)),
+            TextSpan(text: lxFormatMoney(revenue), style: Lx.num(context, size: 15)),
             if (currency.isNotEmpty)
               TextSpan(text: ' $currency', style: Lx.text(context, size: 10, color: Lx.muted)),
           ])),

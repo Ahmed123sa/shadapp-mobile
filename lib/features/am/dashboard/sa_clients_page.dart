@@ -170,7 +170,6 @@ class _SaClientsPageState extends State<SaClientsPage> {
                     Text.rich(
                       TextSpan(children: [
                         TextSpan(text: isAm ? l10n.staffMyClientsTitle : l10n.saClientsTitle),
-                        TextSpan(text: '.', style: h1.copyWith(color: Lx.crimsonInk, fontStyle: FontStyle.normal)),
                       ]),
                       key: const ValueKey('lx-page-title'),
                       style: h1,

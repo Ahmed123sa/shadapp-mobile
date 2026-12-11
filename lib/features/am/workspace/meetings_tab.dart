@@ -326,7 +326,7 @@ class _MeetingsTabState extends State<MeetingsTab> {
                 Text(months[when.month - 1],
                     style: Lx.text(context, size: 9.5, color: Lx.crimsonInk)
                         .copyWith(letterSpacing: 1.9)),
-                Text('${when.day}', style: Lx.display(context, size: 26)),
+                Text('${when.day}', style: Lx.num(context, size: 26)),
               ]),
             ),
           Expanded(
