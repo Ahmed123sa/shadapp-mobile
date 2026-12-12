@@ -185,7 +185,8 @@ class LuxeKpiTile extends StatelessWidget {
       );
 }
 
-// ── Stepper bars: done = green, current = red, rest = line (client mockup .bars) ──
+// ── Stepper bars: done = green, current = crimson, rest = line (client mockup .bars) ──
+// The step is also named in text above the bars, so the bar colour is never the only cue.
 class LuxeStepperBars extends StatelessWidget {
   final int total;
   final int current; // 1-based; bars before it are done, it is the current one
@@ -198,7 +199,7 @@ class LuxeStepperBars extends StatelessWidget {
               key: ValueKey('lx-step-$i'),
               height: 3,
               decoration: BoxDecoration(
-                color: i < current ? Lx.ok : i == current ? Lx.crimsonInk : Lx.line2,
+                color: i < current ? Lx.ok : i == current ? Lx.crimson : Lx.line2,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
