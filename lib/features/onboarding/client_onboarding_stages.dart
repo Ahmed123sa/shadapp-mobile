@@ -650,6 +650,35 @@ Widget buildPaymentStage({
       ),
     _h2(context, l10n.onboarding_completePayment),
     _lead(context, l10n.onboarding_confirmPaymentToActivate),
+    // One thing leads: what the client still owes. Same figures as before,
+    // only moved: Paid and Remaining sit here instead of the last two bill
+    // rows. When a payment was rejected that card leads, so this one stays plain.
+    LuxeCard(
+      key: const ValueKey('payment-remaining-card'),
+      attention: rejected == null,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(l10n.onboarding_remainingAmount2.toUpperCase(),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: Lx.text(context, size: 10, color: rejected == null ? Lx.crimsonInk : Lx.faint).copyWith(letterSpacing: 1.4)),
+        const SizedBox(height: 6),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Directionality(
+            textDirection: TextDirection.ltr,
+            child: Text.rich(TextSpan(children: [
+              TextSpan(text: _fmt(f.remaining), style: Lx.num(context, size: 30)),
+              TextSpan(text: '  ${f.currency}', style: Lx.text(context, size: 11, color: Lx.muted)),
+            ])),
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text('${l10n.onboarding_paidAmount}: ${_fmt(f.paid)} ${f.currency}',
+            key: const ValueKey('payment-paid-line'),
+            style: Lx.text(context, size: 12, color: Lx.muted)),
+      ]),
+    ),
     LuxeCard(
       key: const ValueKey('payment-bill-card'),
       child: Column(children: [
@@ -660,9 +689,7 @@ Widget buildPaymentStage({
         for (final c in f.adsContracts.where(contractHasConversion))
           _billRow(context, '${f.adsContracts.length > 1 ? '${c['title'] ?? ''} · ' : ''}${l10n.adsConversion(_pctLabel(c['conversion_percentage']))}', double.tryParse('${c['conversion_amount']}') ?? 0, f.currency),
         if (f.tax > 0) _billRow(context, l10n.onboarding_tax, f.tax, f.currency),
-        _billRow(context, (f.conversion > 0 || f.fee > 0) ? l10n.totalDue : l10n.onboarding_total, f.grand, f.currency, strong: true),
-        _billRow(context, l10n.onboarding_paidAmount, f.paid, f.currency),
-        _billRow(context, l10n.onboarding_remainingAmount2, f.remaining, f.currency, last: true),
+        _billRow(context, (f.conversion > 0 || f.fee > 0) ? l10n.totalDue : l10n.onboarding_total, f.grand, f.currency, strong: true, last: true),
       ]),
     ),
     if (f.startDate != null || f.endDate != null)
