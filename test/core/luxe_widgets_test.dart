@@ -77,7 +77,7 @@ void main() {
     ));
     expect(find.text('99+'), findsOneWidget);
     expect(find.byKey(const ValueKey('lx-nav-badge-home')), findsNothing);
-    expect(find.byKey(const ValueKey('lx-nav-active-dot')), findsOneWidget);
+    expect(find.byKey(const ValueKey('lx-nav-active')), findsOneWidget);
     // RTL: first item sits on the right of the second.
     expect(t.getCenter(find.byKey(const ValueKey('lx-nav-home'))).dx, greaterThan(t.getCenter(find.byKey(const ValueKey('lx-nav-more'))).dx));
     await t.tap(find.byKey(const ValueKey('lx-nav-appr')));
@@ -94,9 +94,9 @@ void main() {
       ),
     ));
     final navBottom = t.getBottomLeft(find.byType(LuxeBottomNav)).dy;
-    final dotBottom = t.getBottomLeft(find.byKey(const ValueKey('lx-nav-active-dot'))).dy;
-    // Mockup: the dot sits 2px below the button, the nav pads by the inset.
-    expect(navBottom - dotBottom, greaterThanOrEqualTo(32));
+    final pillBottom = t.getBottomLeft(find.byKey(const ValueKey('lx-nav-active'))).dy;
+    // The active pill stays above the home indicator: the nav pads by the inset.
+    expect(navBottom - pillBottom, greaterThanOrEqualTo(34));
   });
 
   testWidgets('sheet shows handle + content and is dismissible', (t) async {

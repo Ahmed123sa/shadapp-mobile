@@ -262,7 +262,7 @@ class _AmWorkspacePageState extends State<AmWorkspacePage> with SingleTickerProv
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   labelPadding: const EdgeInsets.symmetric(horizontal: 12),
                   indicator: const UnderlineTabIndicator(
-                    borderSide: BorderSide(color: Lx.crimsonInk, width: 2),
+                    borderSide: BorderSide(color: Lx.crimson, width: 2),
                     borderRadius: BorderRadius.all(Radius.circular(2)),
                   ),
                   indicatorSize: TabBarIndicatorSize.label,

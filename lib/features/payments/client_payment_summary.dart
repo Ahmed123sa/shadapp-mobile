@@ -91,6 +91,34 @@ class _ClientPaymentSummaryState extends State<ClientPaymentSummary> {
         ),
       );
 
+  Widget _lead(BuildContext context, String label, num value, String cur) => Container(
+        key: ValueKey('payments-lead-$cur'),
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+        decoration: BoxDecoration(
+          color: Lx.attention,
+          borderRadius: BorderRadius.circular(Lx.rCard),
+          border: Border.all(color: Lx.attentionLine),
+        ),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(label.toUpperCase(),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Lx.text(context, size: 10, color: Lx.crimsonInk).copyWith(letterSpacing: 1.4)),
+          const SizedBox(height: 6),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: Text.rich(TextSpan(children: [
+                TextSpan(text: lxFormatMoney(value), style: Lx.num(context, size: 30, color: Lx.ink)),
+                TextSpan(text: ' $cur', style: Lx.text(context, size: 11, color: Lx.muted)),
+              ])),
+            ),
+          ),
+        ]),
+      );
+
   String _taxLabel(AppLocalizations l10n, Map<String, dynamic> b) {
     final cs = (b['contracts'] is List) ? (b['contracts'] as List).whereType<Map>() : const <Map>[];
     final pcts = cs.where((c) => _n(c['tax_amount']) > 0).map((c) => _n(c['tax_percentage'])).toSet();
@@ -114,12 +142,13 @@ class _ClientPaymentSummaryState extends State<ClientPaymentSummary> {
           Padding(
               padding: const EdgeInsets.only(bottom: 6),
               child: Text(cur, style: Lx.text(context, size: 12, weight: FontWeight.w600))),
+        // One thing leads: what is still owed. Total and paid sit under it.
+        _lead(context, l10n.onboarding_remainingAmount2, remaining, cur),
+        const SizedBox(height: 8),
         Row(key: ValueKey('payments-summary-$cur'), children: [
           _tile(context, l10n.payTotalDue, grand, cur),
           const SizedBox(width: 8),
           _tile(context, l10n.onboarding_paidAmount, paid, cur, highlight: true),
-          const SizedBox(width: 8),
-          _tile(context, l10n.onboarding_remainingAmount2, remaining, cur),
         ]),
         const SizedBox(height: 12),
         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [

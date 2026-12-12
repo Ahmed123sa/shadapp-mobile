@@ -286,8 +286,8 @@ class LuxeBottomNav extends StatelessWidget {
   const LuxeBottomNav({super.key, required this.items, required this.currentIndex, required this.onTap});
 
   // Mockup `.nav`: padding 6px 4px 20px, rail background, top hairline.
-  // Each button: padding 6px 0, icon 18, gap 3, label 10.5px. The active dot
-  // is drawn *under* the button (bottom:-2px), outside the layout flow.
+  // Each button: padding 6px 0, icon 18, gap 3, label 10.5px. The active item
+  // sits on a crimson-tinted pill (design/red-presence-preview.html).
   @override
   Widget build(BuildContext context) {
     final inset = MediaQuery.paddingOf(context).bottom;
@@ -306,6 +306,18 @@ class LuxeBottomNav extends StatelessWidget {
                 final color = on ? Lx.ink : Lx.muted;
                 final it = items[i];
                 return Stack(clipBehavior: Clip.none, children: [
+                  if (on)
+                    Positioned.fill(
+                      child: Container(
+                        key: const ValueKey('lx-nav-active'),
+                        margin: const EdgeInsets.symmetric(horizontal: 3),
+                        decoration: BoxDecoration(
+                          color: Lx.navOn,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: Lx.attentionLine),
+                        ),
+                      ),
+                    ),
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 6),
                     child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -321,20 +333,6 @@ class LuxeBottomNav extends StatelessWidget {
                       FittedBox(fit: BoxFit.scaleDown, child: Text(it.label, maxLines: 1, style: Lx.text(context, size: 10.5, color: color, height: 1.5))),
                     ]),
                   ),
-                  if (on)
-                    Positioned(
-                      bottom: -2,
-                      left: 0,
-                      right: 0,
-                      child: Center(
-                        child: Container(
-                          key: const ValueKey('lx-nav-active-dot'),
-                          width: 5,
-                          height: 5,
-                          decoration: const BoxDecoration(color: Lx.crimsonInk, shape: BoxShape.circle),
-                        ),
-                      ),
-                    ),
                   if (it.badge > 0)
                     PositionedDirectional(
                       top: 2,
