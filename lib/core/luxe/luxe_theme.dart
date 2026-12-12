@@ -143,7 +143,7 @@ ThemeData luxeTheme({bool arabic = false}) {
     tabBarTheme: TabBarThemeData(
       labelColor: Lx.ink,
       unselectedLabelColor: Lx.muted,
-      indicatorColor: Lx.crimsonInk,
+      indicatorColor: Lx.crimson,
       dividerColor: Lx.line,
       labelStyle: ts(13.5, w: FontWeight.w500),
       unselectedLabelStyle: ts(13.5),

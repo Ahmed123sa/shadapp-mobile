@@ -32,6 +32,10 @@ class Lx {
   static const Color wait = Color(0xFFC9B27A);
   static const Color tuscan = Color(0xFFA8986A);
   static const Color danger = Color(0xFFCA8A8A);
+  // Red presence: crimson marks where you are and the one figure that leads.
+  static const Color attention = Color(0xFF2D1B1B); // crimson 14% over page
+  static const Color attentionLine = Color(0x61CA8A8A);
+  static const Color navOn = Color(0x38941414); // crimson 22%, active nav item
 
   // Card
   static const LinearGradient cardGradient = LinearGradient(
